@@ -1,0 +1,612 @@
+/* ================= RESET ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #141414;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 70px;
+
+    padding: 0 50px;
+
+    display: flex;
+    align-items: center;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.9),
+        rgba(0,0,0,0)
+    );
+
+    z-index: 20;
+}
+
+.logo {
+    color: #e50914;
+
+    font-size: 30px;
+    font-weight: 900;
+
+    letter-spacing: -1px;
+
+    margin-right: 45px;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 25px;
+}
+
+.navbar nav a {
+    color: #ddd;
+
+    text-decoration: none;
+
+    font-size: 14px;
+}
+
+.navbar nav a:hover {
+    color: white;
+}
+
+.nav-right {
+    margin-left: auto;
+
+    display: flex;
+    align-items: center;
+
+    gap: 22px;
+
+    font-size: 20px;
+}
+
+.search {
+    cursor: pointer;
+}
+
+.profile {
+    width: 32px;
+    height: 32px;
+
+    background: #777;
+
+    border-radius: 4px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+/* ================= HERO ================= */
+
+.hero {
+    min-height: 700px;
+
+    display: flex;
+    align-items: center;
+
+    padding-left: 60px;
+
+    position: relative;
+
+    background:
+        linear-gradient(
+            to right,
+            #141414 0%,
+            rgba(20,20,20,0.9) 25%,
+            rgba(20,20,20,0.35) 65%,
+            #141414 100%
+        ),
+        linear-gradient(
+            to top,
+            #141414 0%,
+            transparent 35%
+        );
+}
+
+.hero::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 75% 40%,
+            #555 0,
+            #333 20%,
+            transparent 45%
+        );
+
+    opacity: 0.7;
+
+    z-index: -1;
+}
+
+.hero-content {
+    width: 520px;
+
+    padding-top: 100px;
+}
+
+.netflix-original {
+    color: #e50914;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 64px;
+
+    line-height: 0.95;
+
+    margin-bottom: 20px;
+
+    letter-spacing: 2px;
+}
+
+.movie-meta,
+.details-meta {
+    display: flex;
+
+    gap: 15px;
+
+    color: #ccc;
+
+    margin-bottom: 18px;
+
+    font-size: 14px;
+}
+
+.description {
+    color: #ddd;
+
+    font-size: 16px;
+
+    line-height: 1.5;
+
+    margin-bottom: 25px;
+}
+
+
+/* ================= BUTTONS ================= */
+
+.hero-buttons {
+    display: flex;
+
+    gap: 12px;
+}
+
+button {
+    border: none;
+
+    padding: 12px 25px;
+
+    border-radius: 4px;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.play-button {
+    background: white;
+
+    color: black;
+}
+
+.play-button:hover {
+    background: #ddd;
+}
+
+.info-button {
+    background: rgba(100,100,100,0.8);
+
+    color: white;
+}
+
+.info-button:hover {
+    background: rgba(130,130,130,0.9);
+}
+
+
+/* ================= MAIN ================= */
+
+main {
+    margin-top: -100px;
+
+    position: relative;
+
+    z-index: 5;
+}
+
+.movie-section {
+    padding: 25px 50px;
+}
+
+.movie-section h2 {
+    font-size: 22px;
+
+    margin-bottom: 15px;
+}
+
+
+/* ================= MOVIE ROW ================= */
+
+.movie-row {
+    display: flex;
+
+    gap: 12px;
+
+    overflow-x: auto;
+
+    padding: 10px 0 25px;
+}
+
+.movie-row::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* ================= MOVIE CARD ================= */
+
+.movie-card {
+    min-width: 190px;
+
+    height: 270px;
+
+    text-decoration: none;
+
+    color: white;
+
+    transition:
+        transform 0.3s ease;
+
+    cursor: pointer;
+}
+
+.movie-card:hover {
+    transform: scale(1.08);
+
+    z-index: 3;
+}
+
+.poster {
+    width: 100%;
+    height: 100%;
+
+    border-radius: 5px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 40px;
+
+    font-weight: bold;
+
+    color: rgba(255,255,255,0.6);
+
+    overflow: hidden;
+
+    position: relative;
+}
+
+
+/* ================= POSTER BACKGROUNDS ================= */
+
+.poster1 {
+    background:
+        linear-gradient(135deg,#6d1b1b,#171717);
+}
+
+.poster2 {
+    background:
+        linear-gradient(135deg,#193c55,#111);
+}
+
+.poster3 {
+    background:
+        linear-gradient(135deg,#542d68,#151515);
+}
+
+.poster4 {
+    background:
+        linear-gradient(135deg,#77521c,#171717);
+}
+
+.poster5 {
+    background:
+        linear-gradient(135deg,#244c35,#111);
+}
+
+.poster6 {
+    background:
+        linear-gradient(135deg,#632f42,#111);
+}
+
+.poster7 {
+    background:
+        linear-gradient(135deg,#333,#111);
+}
+
+.poster8 {
+    background:
+        linear-gradient(135deg,#713d24,#111);
+}
+
+.poster9 {
+    background:
+        linear-gradient(135deg,#263e70,#111);
+}
+
+.poster10 {
+    background:
+        linear-gradient(135deg,#49255e,#111);
+}
+
+.poster11 {
+    background:
+        linear-gradient(135deg,#36582c,#111);
+}
+
+.poster12 {
+    background:
+        linear-gradient(135deg,#6a2b2b,#111);
+}
+
+.poster13 {
+    background:
+        linear-gradient(135deg,#23505b,#111);
+}
+
+.poster14 {
+    background:
+        linear-gradient(135deg,#57401e,#111);
+}
+
+.poster15 {
+    background:
+        linear-gradient(135deg,#562e52,#111);
+}
+
+.poster16 {
+    background:
+        linear-gradient(135deg,#284b3c,#111);
+}
+
+.poster17 {
+    background:
+        linear-gradient(135deg,#542d2d,#111);
+}
+
+.poster18 {
+    background:
+        linear-gradient(135deg,#303d61,#111);
+}
+
+
+/* ================= MOVIE DETAILS ================= */
+
+.movie-details {
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            to right,
+            #141414 0%,
+            rgba(20,20,20,0.9) 35%,
+            rgba(20,20,20,0.45) 75%,
+            #141414 100%
+        );
+
+    z-index: 100;
+
+    display: none;
+}
+
+.movie-details:target {
+    display: block;
+}
+
+
+/* ================= DETAILS CONTENT ================= */
+
+.details-content {
+    width: 550px;
+
+    margin-left: 80px;
+
+    padding-top: 180px;
+}
+
+.details-content h1 {
+    font-size: 60px;
+
+    margin: 15px 0;
+}
+
+.details-content > p:not(.netflix-original) {
+    color: #ddd;
+
+    line-height: 1.6;
+
+    font-size: 16px;
+
+    margin-bottom: 25px;
+}
+
+
+/* ================= CLOSE ================= */
+
+.close {
+    position: absolute;
+
+    top: 30px;
+    right: 40px;
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    background: rgba(0,0,0,0.7);
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 24px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+}
+
+.close:hover {
+    background: white;
+
+    color: black;
+}
+
+
+/* ================= FOOTER ================= */
+
+footer {
+    padding: 60px 50px;
+
+    color: #777;
+
+    font-size: 13px;
+
+    line-height: 2;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 800px) {
+
+    .navbar {
+        padding: 0 20px;
+    }
+
+    .navbar nav {
+        display: none;
+    }
+
+    .logo {
+        font-size: 24px;
+    }
+
+    .hero {
+        min-height: 600px;
+
+        padding: 30px;
+    }
+
+    .hero-content {
+        width: 90%;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .movie-section {
+        padding: 20px;
+    }
+
+    .movie-card {
+        min-width: 150px;
+
+        height: 215px;
+    }
+
+    .details-content {
+        width: 80%;
+
+        margin-left: 30px;
+
+        padding-top: 150px;
+    }
+
+    .details-content h1 {
+        font-size: 42px;
+    }
+
+    .close {
+        right: 20px;
+    }
+}
+
+
+@media (max-width: 500px) {
+
+    .hero {
+        min-height: 550px;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+
+    .movie-card {
+        min-width: 130px;
+
+        height: 190px;
+    }
+
+    .details-content {
+        margin-left: 25px;
+    }
+
+    .details-content h1 {
+        font-size: 35px;
+    }
+}
